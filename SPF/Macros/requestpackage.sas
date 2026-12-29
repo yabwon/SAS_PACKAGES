@@ -13,7 +13,7 @@
 /*                                                                              */
 /*  Here is the official version:                                               */
 /*
-  Copyright (c) 2019 - 2026 Bartosz Jablonski (yabwon@gmail.com)
+  Copyright (c) 2019 - 2027 Bartosz Jablonski (yabwon@gmail.com)
 
   Permission is hereby granted, free of charge, to any person obtaining a copy
   of this software and associated documentation files (the "Software"), to deal
@@ -43,7 +43,7 @@
    - to unload, or 
    - to generate SAS packages.
 
-  SAS Packages Framework, version 20261111.
+  SAS Packages Framework, version 20261229.
   See examples below.
 
   A SAS package is a zip file containing a group of files
@@ -90,7 +90,7 @@ Contributors:
 , successDS=    /* technical */
 )
 /secure
-des = 'Macro to request SAS package installation and loading, version 20261111. Run %requestPackage(HELP) for help info.'
+des = 'Macro to request SAS package installation and loading, version 20261229. Run %requestPackage(HELP) for help info.'
 ;
 
 %if (%superq(packageName) = ) OR (%qupcase(&packageName.) = HELP) %then
@@ -106,7 +106,7 @@ des = 'Macro to request SAS package installation and loading, version 20261111. 
     %put ###       This is short help information for the `requestPackage` macro                      #;
     %put #--------------------------------------------------------------------------------------------#;;
     %put #                                                                                            #;
-    %put # Macro to request (install and load) SAS packages, version `20261111`                       #;
+    %put # Macro to request (install and load) SAS packages, version `20261229`                       #;
     %put #                                                                                            #;
     %put # A SAS package is a zip file containing a group                                             #;
     %put # of SAS codes (macros, functions, data steps generating                                     #;
@@ -515,4 +515,4 @@ options &options_tmp.;
 %ENDofrequestPackage:
 %mend requestPackage; 
 
-/* end of SPFinit.sas file */ 
+

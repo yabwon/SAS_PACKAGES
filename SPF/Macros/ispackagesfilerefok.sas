@@ -13,7 +13,7 @@
 /*                                                                              */
 /*  Here is the official version:                                               */
 /*
-  Copyright (c) 2019 - 2026 Bartosz Jablonski (yabwon@gmail.com)
+  Copyright (c) 2019 - 2027 Bartosz Jablonski (yabwon@gmail.com)
 
   Permission is hereby granted, free of charge, to any person obtaining a copy
   of this software and associated documentation files (the "Software"), to deal
@@ -43,7 +43,7 @@
    - to unload, or 
    - to generate SAS packages.
 
-  SAS Packages Framework, version 20261111.
+  SAS Packages Framework, version 20261229.
   See examples below.
 
   A SAS package is a zip file containing a group of files
@@ -68,7 +68,7 @@ Contributors:
 vERRb /* indicates if macro should be verbose and report errors */
 )
 / minoperator PARMBUFF
-des = 'Macro to check if the PACKAGES fileref is "correct", type %isPackagesFilerefOK(HELP) for help, version 20261111.'
+des = 'Macro to check if the PACKAGES fileref is "correct", type %isPackagesFilerefOK(HELP) for help, version 20261229.'
 ;
 /*** HELP END ***/
 %if %QUPCASE(&SYSPBUFF.) = %str(%(HELP%)) %then
@@ -85,7 +85,7 @@ des = 'Macro to check if the PACKAGES fileref is "correct", type %isPackagesFile
     %put ###       This is short help information for the `isPackagesFilerefOK` macro              #;
     %put #-----------------------------------------------------------------------------------------#;;
     %put #                                                                                         #;
-    %put # Macro to check if the `packages` fileref is "correct", version `20261111`               #;
+    %put # Macro to check if the `packages` fileref is "correct", version `20261229`               #;
     %put #                                                                                         #;
     %put # A SAS package is a zip file containing a group                                          #;
     %put # of SAS codes (macros, functions, data steps generating                                  #;
@@ -184,13 +184,13 @@ des = 'Macro to check if the PACKAGES fileref is "correct", type %isPackagesFile
         %let rc = %sysfunc(FILENAME(_F_, %superq(XPATH)));
         %let dirid = %sysfunc(DOPEN(&_F_.));
         %let isPackagesFilerefOK=%eval(&isPackagesFilerefOK. * %sysevalf(&dirid. AND 1, boolean));
-        %let dirid = %sysfunc(DCLOSE(&dirid.));
-        %let rc = %sysfunc(FILENAME(_F_));
-        %if 1=&vERRb. AND 0=&isPackagesFilerefOK. %then
+        %if %eval(1=&vERRb. AND 0=%sysevalf(&dirid. AND 1, boolean)) %then
           %do;
             %put ERROR: Path: %superq(XPATH) cannot be open!;
             %put ERROR- It may not be a directory or your access rights are insuficient.;
           %end;
+        %let dirid = %sysfunc(DCLOSE(&dirid.));
+        %let rc = %sysfunc(FILENAME(_F_));
       %end;
 %end;
 
