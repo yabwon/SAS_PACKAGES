@@ -13,7 +13,7 @@
 /*                                                                              */
 /*  Here is the official version:                                               */
 /*
-  Copyright (c) 2019 - 2026 Bartosz Jablonski (yabwon@gmail.com)
+  Copyright (c) 2019 - 2027 Bartosz Jablonski (yabwon@gmail.com)
 
   Permission is hereby granted, free of charge, to any person obtaining a copy
   of this software and associated documentation files (the "Software"), to deal
@@ -43,7 +43,7 @@
    - to unload, or 
    - to generate SAS packages.
 
-  SAS Packages Framework, version 20261111.
+  SAS Packages Framework, version 20261229.
   See examples below.
 
   A SAS package is a zip file containing a group of files
@@ -69,35 +69,39 @@ SPFmacroName /* space separated list of names */
 /
 minoperator 
 secure
-des = 'Macro to provide help notes about SAS Packages Framework macros, version 20261111. Run %SasPackagesFrameworkNotes(HELP) for help info.'
+des = 'Macro to provide help notes about SAS Packages Framework macros, version 20261229. Run %SasPackagesFrameworkNotes(HELP) for help info.'
 ;
-%local list N i element;
+%local list listBr N i element;
+/*  */
 %let list=
 installPackage
 listPackages
 /**/
-verifyPackage
+verifyPackage    /*3*/
 previewPackage
 helpPackage
 /**/
-loadPackage
+loadPackage      /*6*/
 loadPackageS
 loadPackageAddCnt
+requestPackage
+checkForUpdatePackages
 /**/
-unloadPackage
+unloadPackage    /*11*/
 /**/
-generatePackage
+generatePackage  /*12*/
 splitCodeForPackage
 /**/
-extendPackagesFileref
+extendPackagesFileref /*14*/
 relocatePackage
 isPackagesFilerefOK
 bundlePackages
 unbundlePackages
-requestPackage
 /**/
-SasPackagesFrameworkNotes
+SasPackagesFrameworkNotes /*19*/
 ;
+%let listBr=3 6 11 12 14 19;
+
 %let N = %sysfunc(countw(&list.));
 
 %let SPFmacroName = %sysfunc(compress(%superq(SPFmacroName),_ *,KAD));
@@ -116,7 +120,7 @@ SasPackagesFrameworkNotes
     %put ###   This is short help information for the `SasPackagesFrameworkNotes` macro  #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro prints help notes for SAS Packages Framework macros, version `20261111` #;
+    %put # Macro prints help notes for SAS Packages Framework macros, version `20261229` #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -186,18 +190,18 @@ SasPackagesFrameworkNotes
 %if %sysevalf(%superq(SPFmacroName)=,boolean) %then
   %do;
     %put =================================================================================;
-    %put %str( ) SAS Packages Framework (version 20261111) provides the following macros:;
+    %put %str( ) SAS Packages Framework (version 20261229) provides the following macros:;
     %put =================================================================================;
     %do i = 1 %to &N.;
       %let element = %scan(&list., &i.);
-      %if &i. IN (3 6 9 10 12) %then %put %str( );
+      %if &i. IN (&listBr.) %then %put %str( );
       %if &i. > 9 %then %put %str( )&i.. %NRSTR(%%)&element.();
                   %else %put %str(  )&i.. %NRSTR(%%)&element.();
     %end;
     %put =================================================================================;
   %end;
 /* return version number */
-%else %if (%qupcase(&SPFmacroName.) in (VERSION VER V)) %then %do;20261111%return;%end;
+%else %if (%qupcase(&SPFmacroName.) in (VERSION VER V)) %then %do;20261229%return;%end;
 
 %else %if %str(*) IN (%superq(SPFmacroName)) %then
   %do;

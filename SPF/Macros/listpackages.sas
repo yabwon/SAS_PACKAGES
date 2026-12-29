@@ -13,7 +13,7 @@
 /*                                                                              */
 /*  Here is the official version:                                               */
 /*
-  Copyright (c) 2019 - 2026 Bartosz Jablonski (yabwon@gmail.com)
+  Copyright (c) 2019 - 2027 Bartosz Jablonski (yabwon@gmail.com)
 
   Permission is hereby granted, free of charge, to any person obtaining a copy
   of this software and associated documentation files (the "Software"), to deal
@@ -43,7 +43,7 @@
    - to unload, or 
    - to generate SAS packages.
 
-  SAS Packages Framework, version 20261111.
+  SAS Packages Framework, version 20261229.
   See examples below.
 
   A SAS package is a zip file containing a group of files
@@ -67,7 +67,7 @@ Contributors:
 
   Macro to list SAS packages in packages folder. 
 
-  Version 20261111 
+  Version 20261229 
 
   A SAS package is a zip file containing a group 
   of SAS codes (macros, functions, data steps generating 
@@ -89,7 +89,7 @@ Contributors:
   listDataSet /* Name of a data set to save results */
 , quiet = 0   /* Indicate if results should be printed in log */
 )/secure parmbuff
-des = 'Macro to list SAS packages from `packages` fileref, type %listPackages(HELP) for help, version 20261111.'
+des = 'Macro to list SAS packages from `packages` fileref, type %listPackages(HELP) for help, version 20261229.'
 ;
 %if (%QUPCASE(&listDataSet.) = HELP) %then
   %do;
@@ -104,7 +104,7 @@ des = 'Macro to list SAS packages from `packages` fileref, type %listPackages(HE
     %put ###       This is short help information for the `listPackages` macro                     #;
     %put #-----------------------------------------------------------------------------------------#;;
     %put #                                                                                         #;
-    %put # Macro to list available SAS packages, version `20261111`                                #;
+    %put # Macro to list available SAS packages, version `20261229`                                #;
     %put #                                                                                         #;
     %put # A SAS package is a zip file containing a group                                          #;
     %put # of SAS codes (macros, functions, data steps generating                                  #;

@@ -13,7 +13,7 @@
 /*                                                                              */
 /*  Here is the official version:                                               */
 /*
-  Copyright (c) 2019 - 2026 Bartosz Jablonski (yabwon@gmail.com)
+  Copyright (c) 2019 - 2027 Bartosz Jablonski (yabwon@gmail.com)
 
   Permission is hereby granted, free of charge, to any person obtaining a copy
   of this software and associated documentation files (the "Software"), to deal
@@ -43,7 +43,7 @@
    - to unload, or 
    - to generate SAS packages.
 
-  SAS Packages Framework, version 20261111.
+  SAS Packages Framework, version 20261229.
   See examples below.
 
   A SAS package is a zip file containing a group of files
@@ -72,7 +72,7 @@ Contributors:
 ,packagesRef=packages
 ,ods= /* data set for report file */
 )/
-des='Macro to create a bundle of SAS packages, version 20261111. Run %bundlePackages(HELP) for help info.'
+des='Macro to create a bundle of SAS packages, version 20261229. Run %bundlePackages(HELP) for help info.'
 secure minoperator
 ;
 
@@ -89,7 +89,7 @@ secure minoperator
     %put ###      This is short help information for the `bundlePackages` macro          #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro to *create bundles* of SAS packages, version `20261111`                 #;
+    %put # Macro to *create bundles* of SAS packages, version `20261229`                 #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;

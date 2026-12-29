@@ -1,7 +1,7 @@
 
 ---
 
-# SAS Packages Framework, version `20261111`
+# SAS Packages Framework, version `20261229`
 
 ---
 
@@ -18,6 +18,7 @@
   * [the `extendPackagesFileref` macro](#extendpackagesfileref)
   * [the `loadPackageAddCnt` macro](#loadpackageaddcnt)
   * [the `requestPackage` macro](#requestpackage)
+  * [the `checkForUpdatePackages` macro](#checkforupdatepackages)
   * [the `splitCodeForPackage` macro](#splitcodeforpackage)
   * [the `relocatePackage` macro](#relocatepackage)
   * [the `isPackagesFilerefOK` macro](#ispackagesfilerefok)
@@ -35,7 +36,7 @@ A **SAS package** is an automatically generated, single, stand alone *zip* file 
 
 The *purpose of a package* is to be a simple, and easy to access, code sharing medium, which will allow: on the one hand, to separate the code complex dependencies created by the developer from the user experience with the final product and, on the other hand, reduce developer's and user's unnecessary frustration related to a remote deployment process.
 
-In this repository we are presenting the **SAS Packages Framework** which allows to develop and use SAS packages. The latest version of SPF is **`20261111`**.
+In this repository we are presenting the **SAS Packages Framework** which allows to develop and use SAS packages. The latest version of SPF is **`20261229`**.
 
 **To get started with SAS Packages** try this [**`Introduction to SAS Packages`**](https://youtube.com/playlist?list=PLeMzGEImIT5eV13IGXQIgWmTFCJt_cLZG&si=ElQm0_ifq76mvUbq "Introduction to SAS Packages video series") video series or [**`Getting Started with SAS Packages`**](https://github.com/yabwon/SAS_PACKAGES/blob/main/SPF/Documentation/Getting_Started_with_SAS_Packages.pdf "Getting Started with SAS Packages") presentation (see the `./SPF/Documentation` directory).
 
@@ -58,7 +59,7 @@ them using the SPF can be found [**HERE**](https://github.com/yabwon/HoW-SASPack
 ##       This is short help information for the `installPackage` macro <a name="installpackage"></a>
 --------------------------------------------------------------------------------------------
 
- Macro to install SAS packages, version `20261111`
+ Macro to install SAS packages, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -211,7 +212,7 @@ filename packages "C:/SAS_PACKAGES";
 ##       This is short help information for the `helpPackage` macro <a name="helppackage"></a>
 -------------------------------------------------------------------------------
 
- Macro to get help about SAS packages, version `20261111`
+ Macro to get help about SAS packages, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -289,7 +290,7 @@ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
 ##      This is short help information for the `loadPackage` macro <a name="loadpackage"></a>
 -------------------------------------------------------------------------------
 
- Macro to *load* SAS packages, version `20261111`
+ Macro to *load* SAS packages, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -447,7 +448,7 @@ If created, those macros are automatically deleted when the `%unloadPackage()` m
 ##      This is short help information for the `loadPackageS` macro <a name="loadpackages"></a>
 -------------------------------------------------------------------------------
 
- Macro wrapper for the loadPackage macro, version `20261111`
+ Macro wrapper for the loadPackage macro, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -499,7 +500,7 @@ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
 ##      This is short help information for the `unloadPackage` macro <a name="unloadpackage"></a>
 -------------------------------------------------------------------------------
 
- Macro to unload SAS packages, version `20261111`
+ Macro to unload SAS packages, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -566,7 +567,7 @@ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
 ##       This is short help information for the `listPackages` macro <a name="listpackages"></a>
 -----------------------------------------------------------------------------------------
 
- Macro to list available SAS packages, version `20261111`
+ Macro to list available SAS packages, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -615,7 +616,7 @@ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
 ##      This is short help information for the `verifyPackage` macro <a name="verifypackage"></a>
 -------------------------------------------------------------------------------
 
- Macro to verify SAS package with it hash digest, version `20261111`
+ Macro to verify SAS package with it hash digest, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -671,7 +672,7 @@ filename packages "C:/SAS_PACKAGES"; %* set-up a directory for packages;
 ##    This is short help information for the `previewPackage` macro <a name="previewpackage"></a>
 -------------------------------------------------------------------------------
 
- Macro to get preview of a SAS packages, version `20261111`
+ Macro to get preview of a SAS packages, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -740,7 +741,7 @@ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
 ##      This is short help information for the `generatePackage` macro <a name="generatepackage"></a>
 -------------------------------------------------------------------------------
 
- Macro to generate SAS packages, version `20261111`
+ Macro to generate SAS packages, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -973,7 +974,7 @@ All files have to have `.sas` extension. Other files are ignored.
 ##      This is short help information for the `extendPackagesFileref` macro <a name="extendpackagesfileref"></a>
 -----------------------------------------------------------------------------------------
 
- Macro to list directories pointed by 'packages' fileref, version `20261111`
+ Macro to list directories pointed by 'packages' fileref, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -1015,7 +1016,7 @@ filename packages ("D:/NEW_DIR" %extendPackagesFileref()); %* add new directory;
 ##      This is short help information for the `loadPackageAddCnt` macro <a name="loadpackageaddcnt"></a>
 -------------------------------------------------------------------------------
 
- Macro to load *additional content* for a SAS package, version `20261111`
+ Macro to load *additional content* for a SAS package, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -1111,7 +1112,7 @@ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
 
 --------------------------------------------------------------------------------------------
 
- Macro to request (install and load) SAS packages, version `20261111`
+ Macro to request (install and load) SAS packages, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -1268,11 +1269,75 @@ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
 -----------------------------------------------------------------------------------------
 
 
+##       This is short help information for the `checkForUpdatePackages` macro <a name="checkforupdatepackages"></a>
+--------------------------------------------------------------------------------------------
+
+ Macro to request comparison of SAS package versions, local vs. on-line, version `20261229`
+
+ A SAS package is a zip file containing a group
+ of SAS codes (macros, functions, data steps generating
+ data, etc.) wrapped up together and embedded inside the zip.
+
+ The `%checkForUpdatePackages()` macro compares version of locally installed
+ packages against version available in a pointed packages archive. An automated update
+ can be triggered too.
+
+ In case the packages fileref is a multi-directory one and a package is installed in
+ multiple directories only the version from the first will be selected for check.
+
+--------------------------------------------------------------------------------------------
+
+### Parameters:
+  - `archive=`    *Optional.* A name of an archive (a user or an organization in GitHub)
+                  that is checked for newer versions of installed packages.
+                  Allows an easy set of the search path for packages available on GitHub:
+                   `https://raw.githubusercontent.com/<archive>/<githubRepo>/.../`
+                  All characters except `[A-z0-9_.-]` are compressed.
+                  When empty, by default the SASPAC archive is used.
+
+  - `lib=`        *Optional.* A name of a library used as a basis for metadata extraction.
+                  Inside that library a sub-directory named `SPF_pckgs_<archive>_YYYYMMDD`
+                  is created. By default WORK is used.
+
+ - `autoUpdate=`  *Optional.* Indicates if packages with versions lower then the latest
+                  should be automatically updated.
+                  Default value of zero (`0`) means "No", one (`1`) means "Yes".
+
+                  **REMEMBER!** When the `autoUpdate` is used the installation will be
+                  executed according to the directories order! If your `packages` fileref
+                  points to directories A and B (in that order), and the obsolete package
+                  is located in B, newer version _still_ will be installed in A.
+                  (It's not a bug, it's a feature)
+
+--------------------------------------------------------------------------------------------
+
+ Visit: `https://github.com/yabwon/SAS_PACKAGES/tree/main/SPF/Documentation`
+ to learn more.
+ Tutorials available at: `https://github.com/yabwon/HoW-SASPackages`
+
+### Example ################################################################################
+
+   Enabling the SAS Package Framework
+   from the local directory and checking need for update.
+
+   Assume that the `SPFinit.sas` file
+   is located in the "C:/SAS_PACKAGES/" folder.
+
+   Run the following code in your SAS session to check packages status:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~sas
+ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
+ %include packages(SPFinit.sas);      %* enable the framework;
+
+ %checkForUpdatePackages()            %* check the package versions;
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+-----------------------------------------------------------------------------------------
+
 ##     This is short help information for the `splitCodeForPackage` macro <a name="splitcodeforpackage"></a>
 -------------------------------------------------------------------------------
 
  Utility macro to *split* single file with SAS package code into multiple
- files with separate snippets, version `20261111`
+ files with separate snippets, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -1353,7 +1418,7 @@ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
 ##      This is short help information for the `relocatePackage` macro <a name="relocatepackage"></a>
 -------------------------------------------------------------------------------
 
- Macro to *locally copy or move* (relocate) SAS packages, version `20261111`
+ Macro to *locally copy or move* (relocate) SAS packages, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -1465,7 +1530,7 @@ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
 ##       This is short help information for the `isPackagesFilerefOK` macro <a name="ispackagesfilerefok"></a>
 -----------------------------------------------------------------------------------------
 
- Macro to check if the `packages` fileref is "correct", version `20261111`
+ Macro to check if the `packages` fileref is "correct", version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -1517,7 +1582,7 @@ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
 ##   This is short help information for the `SasPackagesFrameworkNotes` macro <a name="saspackagesframeworknotes"></a>
 -------------------------------------------------------------------------------
 
- Macro prints help notes for SAS Packages Framework macros, version `20261111`
+ Macro prints help notes for SAS Packages Framework macros, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -1574,7 +1639,7 @@ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
 ##      This is short help information for the `bundlePackages` macro <a name="bundlepackages"></a>
 -------------------------------------------------------------------------------
 
- Macro to *create bundles* of SAS packages, version `20261111`
+ Macro to *create bundles* of SAS packages, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating
@@ -1643,7 +1708,7 @@ filename packages "C:/SAS_PACKAGES"; %* setup a directory for packages;
 ##     This is short help information for the `unbundlePackages` macro <a name="unbundlepackages"></a>
 -------------------------------------------------------------------------------
 
- Macro to *extract* SAS packages from a bundle, version `20261111`
+ Macro to *extract* SAS packages from a bundle, version `20261229`
 
  A SAS package is a zip file containing a group
  of SAS codes (macros, functions, data steps generating

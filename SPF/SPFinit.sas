@@ -13,7 +13,7 @@
 /*                                                                              */
 /*  Here is the official version:                                               */
 /*
-  Copyright (c) 2019 - 2026 Bartosz Jablonski (yabwon@gmail.com)
+  Copyright (c) 2019 - 2027 Bartosz Jablonski (yabwon@gmail.com)
 
   Permission is hereby granted, free of charge, to any person obtaining a copy
   of this software and associated documentation files (the "Software"), to deal
@@ -43,7 +43,7 @@
    - to unload, or 
    - to generate SAS packages.
 
-  SAS Packages Framework, version 20261111.
+  SAS Packages Framework, version 20261229.
   See examples below.
 
   A SAS package is a zip file containing a group of files
@@ -101,7 +101,7 @@ Contributors:
 , force=0                             /* force loading even if given version is already loaded */
 )/secure
 /*** HELP END ***/
-des = 'Macro to load SAS package, version 20261111. Run %loadPackage(HELP) for help info.'
+des = 'Macro to load SAS package, version 20261229. Run %loadPackage(HELP) for help info.'
 minoperator
 ;
 %if (%superq(packageName) = ) OR (%qupcase(&packageName.) = HELP) %then
@@ -117,7 +117,7 @@ minoperator
     %put ###      This is short help information for the `loadPackage` macro             #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro to *load* SAS packages, version `20261111`                              #;
+    %put # Macro to *load* SAS packages, version `20261229`                              #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -432,7 +432,7 @@ minoperator
                                        */
 )/secure
 /*** HELP END ***/
-des = 'Macro to unload SAS package, version 20261111. Run %unloadPackage(HELP) for help info.'
+des = 'Macro to unload SAS package, version 20261229. Run %unloadPackage(HELP) for help info.'
 ;
 %if (%superq(packageName) = ) OR (%qupcase(&packageName.) = HELP) %then
   %do;
@@ -447,7 +447,7 @@ des = 'Macro to unload SAS package, version 20261111. Run %unloadPackage(HELP) f
     %put ###      This is short help information for the `unloadPackage` macro           #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro to unload SAS packages, version `20261111`                              #;
+    %put # Macro to unload SAS packages, version `20261229`                              #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -605,7 +605,7 @@ des = 'Macro to unload SAS package, version 20261111. Run %unloadPackage(HELP) f
                                         */
 )/secure
 /*** HELP END ***/
-des = 'Macro to get help about SAS package, version 20261111. Run %helpPackage(HELP) for help info.'
+des = 'Macro to get help about SAS package, version 20261229. Run %helpPackage(HELP) for help info.'
 ;
 %if (%superq(packageName) = ) OR (%qupcase(&packageName.) = HELP) %then
   %do;
@@ -620,7 +620,7 @@ des = 'Macro to get help about SAS package, version 20261111. Run %helpPackage(H
     %put ###       This is short help information for the `helpPackage` macro            #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro to get help about SAS packages, version `20261111`                      #;
+    %put # Macro to get help about SAS packages, version `20261229`                      #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -765,7 +765,7 @@ TODO:
 */
 
 /*+installPackage+*/
-/* Macros to install SAS packages, version 20261111  */
+/* Macros to install SAS packages, version 20261229  */
 /* A SAS package is a zip file containing a group of files
    with SAS code (macros, functions, data steps generating 
    data, etc.) wrapped up together and %INCLUDEed by
@@ -796,7 +796,7 @@ TODO:
 /secure
 minoperator 
 /*** HELP END ***/
-des = 'Macro to install SAS package, version 20261111. Run %installPackage(HELP) for help info.'
+des = 'Macro to install SAS package, version 20261229. Run %installPackage(HELP) for help info.'
 ;
 %if (%superq(packagesNames) = ) OR (%qupcase(&packagesNames.) = HELP) %then
   %do;
@@ -811,7 +811,7 @@ des = 'Macro to install SAS package, version 20261111. Run %installPackage(HELP)
     %put ###       This is short help information for the `installPackage` macro                      #;
     %put #--------------------------------------------------------------------------------------------#;;
     %put #                                                                                            #;
-    %put # Macro to install SAS packages, version `20261111`                                          #;
+    %put # Macro to install SAS packages, version `20261229`                                          #;
     %put #                                                                                            #;
     %put # A SAS package is a zip file containing a group                                             #;
     %put # of SAS codes (macros, functions, data steps generating                                     #;
@@ -1696,7 +1696,7 @@ des = 'Macro to install SAS package, version 20261111. Run %installPackage(HELP)
 
   Macro to list SAS packages in packages folder. 
 
-  Version 20261111 
+  Version 20261229 
 
   A SAS package is a zip file containing a group 
   of SAS codes (macros, functions, data steps generating 
@@ -1718,7 +1718,7 @@ des = 'Macro to install SAS package, version 20261111. Run %installPackage(HELP)
   listDataSet /* Name of a data set to save results */
 , quiet = 0   /* Indicate if results should be printed in log */
 )/secure parmbuff
-des = 'Macro to list SAS packages from `packages` fileref, type %listPackages(HELP) for help, version 20261111.'
+des = 'Macro to list SAS packages from `packages` fileref, type %listPackages(HELP) for help, version 20261229.'
 ;
 %if (%QUPCASE(&listDataSet.) = HELP) %then
   %do;
@@ -1733,7 +1733,7 @@ des = 'Macro to list SAS packages from `packages` fileref, type %listPackages(HE
     %put ###       This is short help information for the `listPackages` macro                     #;
     %put #-----------------------------------------------------------------------------------------#;;
     %put #                                                                                         #;
-    %put # Macro to list available SAS packages, version `20261111`                                #;
+    %put # Macro to list available SAS packages, version `20261229`                                #;
     %put #                                                                                         #;
     %put # A SAS package is a zip file containing a group                                          #;
     %put # of SAS codes (macros, functions, data steps generating                                  #;
@@ -1969,7 +1969,7 @@ options ls = &ls_tmp. ps = &ps_tmp. &notes_tmp. &source_tmp.;
 
    Macro to generate SAS packages.
 
-   Version 20261111
+   Version 20261229
 
    A SAS package is a zip file containing a group 
    of SAS codes (macros, functions, data steps generating 
@@ -2019,7 +2019,7 @@ options ls = &ls_tmp. ps = &ps_tmp. &notes_tmp. &source_tmp.;
                          when empty takes buildLocation */
 )/ secure minoperator
 /*** HELP END ***/
-des = 'Macro to generate SAS packages, version 20261111. Run %generatePackage(HELP) for help info.'
+des = 'Macro to generate SAS packages, version 20261229. Run %generatePackage(HELP) for help info.'
 ;
 %if (%superq(filesLocation) = ) OR (%qupcase(&filesLocation.) = HELP) %then
   %do;
@@ -2034,7 +2034,7 @@ des = 'Macro to generate SAS packages, version 20261111. Run %generatePackage(HE
     %put ###      This is short help information for the `generatePackage` macro              #;
     %put #------------------------------------------------------------------------------------#;
     %put #                                                                                    #;
-    %put # Macro to generate SAS packages, version `20261111`                                 #;
+    %put # Macro to generate SAS packages, version `20261229`                                 #;
     %put #                                                                                    #;
     %put # A SAS package is a zip file containing a group                                     #;
     %put # of SAS codes (macros, functions, data steps generating                             #;
@@ -2659,6 +2659,7 @@ data &filesWithCodes.;
        'LAZYDATA' 'TEST' 'CASLUDF'
        'ADDCNT' 'KMFSNIP'
        'DS2PCK' 'DS2THR'
+       'TEMPLATES'
       )) 
     then 
       do;
@@ -2917,7 +2918,7 @@ title6 "MD5 hashed fileref of package lowcase name: &_PackageFileref_.";
     title&_titleNumber_. "Package ZIP file location is: &buildLocation.";
   %end;
 
-footnote1 "SAS Packages Framework, version 20261111";
+footnote1 "SAS Packages Framework, version 20261229";
 
 proc print 
   data = &filesWithCodes.(drop=base build folderRef fileRef rc folderid _abort_ fileId additionalContent)
@@ -3428,7 +3429,7 @@ data _null_;
       ('LIBNAME' 'MACRO' /*'MACROS'*/ 'DATA' 
        'FUNCTION' /*'FUNCTIONS'*/ 'FORMAT' /*'FORMATS'*/ 
        'IMLMODULE' 'PROTO' 'EXEC' 'CLEAN' 
-       'LAZYDATA' 'TEST' 'ADDCNT' 'KMFSNIP' 'DS2PCK' 'DS2THR')) 
+       'LAZYDATA' 'TEST' 'ADDCNT' 'KMFSNIP' 'DS2PCK' 'DS2THR' 'TEMPLATES')) 
     then 
       do;
         putlog 'WARNING: Type ' type 'is not yet supported.';
@@ -3441,9 +3442,9 @@ data _null_;
     isIMLmodule + (upcase(type)=:'IMLMODULE');
     isDS2pck    + (upcase(type)=:'DS2PCK');
     isDS2thr    + (upcase(type)=:'DS2THR');
-
+    isTemplate  + (upcase(type)=:'TEMPLATE');
     
-    /* HEADERS for PROC IML, FCMP, and PROTO - start */
+    /* HEADERS for PROC IML, FCMP, PROTO, and TEMPLATES - start */
     if 1 = isFunction and upcase(type)=:'FUNCTION' then 
       do;
         /* macro variable for test if cherry picking used FCMP */
@@ -3501,7 +3502,24 @@ data _null_;
         /* header, for IML modules */
         put "proc iml ; ";
       end;
-    /* HEADERS for PROC IML, FCMP, and PROTO - end */
+    if 1 = isTemplate and upcase(type)=:'TEMPLATE' then 
+      do;
+        /* macro variable for test if cherry picking used TEMPLATE */
+        put 'data _null_; '
+          / "  cp = fileexist(catx('/',pathname(work),'%sysfunc(lowcase(&packageName.))tmpl.sas7bitm'));"
+          / "  call symputX('cherryPick_TMPL', cp, 'L'); "
+          / 'run; ';
+      end;
+    if 1 = FIRST.type and upcase(type)='TEMPLATES' then 
+      do;
+        /* header for multiple templates in one TEMPLATE run */
+        /* ods path takes care of duplicates on its own */
+        /* UPDATE creates a new template store only if the specified one does notexist*/
+        PUTLOG '>>>>>>>>>>>> The TEMPLATES type is EXPERIMENTAL in this release (20261229). <<<<<<<<<<<<';
+        put "ods path (PREPEND) work.&packageName.tmpl(UPDATE);";
+        put "proc template; path (prepend) work.&packageName.tmpl(UPDATE) ; ";
+      end;
+    /* HEADERS for PROC IML, FCMP, PROTO, and TEMPLATES - end */
 
     put ' '
       / '%if (%str(*)=%superq(cherryPick)) or (' fileshort +(-1) ' in %superq(cherryPick)) %then %do; ' /* Cherry Pick test1 start */
@@ -3635,11 +3653,14 @@ data _null_;
     if upcase(type)=:'DS2THR' then 
       put '  %let cherryPick_DS2THR = %eval(&cherryPick_DS2THR. + 1);';
 
+    if upcase(type)=:'TEMPLATE' then 
+      put '  %let cherryPick_TMPL = %eval(&cherryPick_TMPL. + 1);';
+
     put '%end; ' /; /* Cherry Pick test1 end */
 
 
-    /* FOOTERS for PROC IML, FCMP, and PROTO - start */
-    if 1 = LAST.type and upcase(type) in ('FUNCTIONS' 'PROTO' 'FORMATS') then 
+    /* FOOTERS for PROC IML, FCMP, PROTO, and TEMPLATE - start */
+    if 1 = LAST.type and upcase(type) in ('FUNCTIONS' 'PROTO' 'FORMATS' 'TEMPLATES') then 
       do; /* footer, for multiple functions in one FCMP run, one PROTO run, or one FORMAT run */
         put "quit; " / ;
       end;
@@ -3652,7 +3673,7 @@ data _null_;
           / '%end;                                  '  
           / "quit;                                  "  ;
       end;
-    /* FOOTERS for PROC IML, FCMP, and PROTO - end */
+    /* FOOTERS for PROC IML, FCMP, PROTO, and TEMPLATE - end */
 
     /* add the link to the functions dataset, only for the first occurrence */
     /*if 1 = isFunction and (upcase(type)=:'FUNCTION') then
@@ -3696,8 +3717,16 @@ data _null_;
           / '))';
       end;
 
+    /* NO NEED to add the link to the templates itemstore for the first occurrence  */
+    /*
+    if 1 = FIRST.type and (upcase(type)=:'TEMPLATE') then
+      do;
+      end;
+    */
+    /* it is added before proc tempalte, duplicates are not problem, ods path covers them */
 
-  end; /* loopOverTypes - start */
+
+  end; /* loopOverTypes - end */
 
   /* this is a header for CASLudf macro */
   put 'data _null_;                                   '
@@ -3741,7 +3770,7 @@ data _null_;
     %end; 
   put +(-1) '`.;''' 
     / ' !! ''      %put The macro generated: '' !! put(dtCASLudf, E8601DT19.-L) !! ";"' 
-    / ' !! ''      %put with the SAS Packages Framework version 20261111.;''' 
+    / ' !! ''      %put with the SAS Packages Framework version 20261229.;''' 
     / ' !! ''      %put ****************************************************************************;''' 
     / ' !! ''    %GOTO theEndOfTheMacro;''' 
     / ' !! ''    %end;''' ;
@@ -3844,7 +3873,6 @@ data _null_;
         / '%end;';
     end;
 
-
   /* list fmtsearch for formats */
   if isFormat then
     do;
@@ -3857,6 +3885,14 @@ data _null_;
         / ', %str(()) ))));'
         / '%end;'
         / '%put NOTE- ;';
+    end;
+
+  /* cherry pick clean in itemstore for templates */
+  if isTemplate then
+    do;
+      put '%if 0 = &cherryPick_TMPL. %then %do;'
+        / 'ods path (REMOVE) work.&packageName.tmpl(UPDATE);'
+        / '%end;';
     end;
 
   /* create a macro loader for IML modules with dependencies */
@@ -3905,7 +3941,7 @@ data _null_;
             %end; 
       put +(-1) '`.; '' !!' /
           '''      %put The macro generated: ''' " !! put(dtIML, E8601DT19.-L) !! " ''';                    '' !! ' / 
-          '''      %put with the SAS Packages Framework version 20261111.;                                  '' !! ' / 
+          '''      %put with the SAS Packages Framework version 20261229.;                                  '' !! ' / 
           '''      %put ****************************************************************************;       '' !! ' / 
           '''    %GOTO theEndOfTheMacro;                                                                    '' !! ' / 
           '''    %end;                                                                                      '' !! ' / 
@@ -4181,7 +4217,7 @@ data _null_;
     put '%end;'; /* cherryPick 4 ---*/
   /*==========================================================================================*/
 
-  /* list cmplib for functions and fmtsearch for formats*/
+  /* list cmplib for functions and fmtsearch for formats and ods path for templates */
   if isFunction OR isProto then
     do;      
       put '%put NOTE- ;';
@@ -4191,6 +4227,13 @@ data _null_;
     do;
       put '%put NOTE- ;';
       put '%put NOTE:[FMTSEARCH] %sysfunc(getoption(fmtsearch));' /;
+    end;
+  if isTemplate then
+    do;      
+      put '%put NOTE- ;';
+      put '%put NOTE:[ODS PATH] show start;';
+      put 'ODS PATH SHOW;' /;
+      put '%put NOTE:[ODS PATH] show end;';
     end;
 
   /* update SYSloadedPackages global macrovariable */
@@ -4470,7 +4513,28 @@ data _null_;
         / ',%str(()) ))));'
         / '%put; %put NOTE:[CMPLIB] %sysfunc(getoption(cmplib));';
     end;
-  
+
+  /* delete templates */
+  put "proc template;";
+  isTemplate = 0;
+  EOF = 0;
+  do until(EOF);
+    set &filesWithCodes. end = EOF;
+    if not (upcase(type)=:'TEMPLATE') then continue;
+    put '%put NOTE- Element of type ' type 'generated from the file "' file +(-1) '" will be deleted;'
+      / '%put NOTE- ;'
+      / 'DELETE ' fileshort ' / STORE=work.&packageName.tmpl; ';
+    isTemplate + 1;
+  end;
+  put "quit;" /;
+
+  /* delete the link to the templates itemstore */
+  if isTemplate then
+    do;
+      put 'ods path (REMOVE) work.&packageName.tmpl(UPDATE);';
+    end;
+
+ 
   /* delete IML modules */
   EOF = 0; first.IML = 1;
   do until(EOF);
@@ -4777,7 +4841,7 @@ data _null_;
   %end;
 
   put 'put " " / @3 "---------------------------------------------------------------------" / " ";' 
-    /       'put @3 "*SAS package generated by SAS Package Framework, version `20261111`*";' 
+    /       'put @3 "*SAS package generated by SAS Package Framework, version `20261229`*";' 
     /       "put @3 '*under `&sysscp.`(`&sysscpl.`) operating system,*';"
     /       "put @3 '*using SAS release: `&sysvlong4.`.*';"
     / 'put " " / @3 "---------------------------------------------------------------------";';
@@ -5217,7 +5281,7 @@ options &qlenmax_fstimer_tmp.;
 
 /*+SPFint_gnPckg_tests+*/
 %macro SPFint_gnPckg_tests()/secure minoperator
-des='SAS Packages Framework internal macro. Executable only inside the %generatePackage() macro. The macro encapsulates the test part of the process. Version 20261111.';
+des='SAS Packages Framework internal macro. Executable only inside the %generatePackage() macro. The macro encapsulates the test part of the process. Version 20261229.';
 /* macro picks up all macrovariables from external scope, so from the %generatePackage() macro */
 %if %sysmexecname(%sysmexecdepth-1) in (GENERATEPACKAGE) %then
 %do;
@@ -5899,7 +5963,7 @@ options &quotelenmax_tmp.;
 
 /*+SPFint_gnPckg_markdown+*/
 %macro SPFint_gnPckg_markdown()/secure minoperator
-des='SAS Packages Framework internal macro. Executable only inside the %generatePackage() macro. The macro encapsulates the markdown documentation part of the process. Version 20261111.';
+des='SAS Packages Framework internal macro. Executable only inside the %generatePackage() macro. The macro encapsulates the markdown documentation part of the process. Version 20261229.';
 /* macro picks up all macrovariables from external scope, so from the %generatePackage() macro */
 %if %sysmexecname(%sysmexecdepth-1) in (GENERATEPACKAGE) %then
 %do;
@@ -6011,7 +6075,7 @@ data &filesWithCodes.markdown;
   %end;
 
   put " " / "---------------------------------------------------------------------" / " " 
-          / "*SAS package generated by SAS Package Framework, version `20261111`,*"
+          / "*SAS package generated by SAS Package Framework, version `20261229`,*"
           / "*under `&sysscp.`(`&sysscpl.`) operating system,*" 
           / "*using SAS release: `&sysvlong4.`.*" 
     / " " / "---------------------------------------------------------------------" / " ";
@@ -6152,7 +6216,7 @@ options &MarkDownOptionsTmp.;
 
 /*+SPFint_gnPckg_arch+*/
 %macro SPFint_gnPckg_arch()/secure minoperator
-des='SAS Packages Framework internal macro. Executable only inside the %generatePackage() macro. The macro encapsulates the archive version generation part of the process. Version 20261111.';
+des='SAS Packages Framework internal macro. Executable only inside the %generatePackage() macro. The macro encapsulates the archive version generation part of the process. Version 20261229.';
 /* macro picks up all macrovariables from external scope, so from the %generatePackage() macro */
 %if %sysmexecname(%sysmexecdepth-1) in (GENERATEPACKAGE) %then
 %do;
@@ -6319,7 +6383,7 @@ TODO: (in Polish)
                  */
 )/secure 
 /*** HELP END ***/
-des = 'Macro to load multiple SAS packages at one run, version 20261111. Run %loadPackages(HELP) for help info.'
+des = 'Macro to load multiple SAS packages at one run, version 20261229. Run %loadPackages(HELP) for help info.'
 parmbuff
 ;
 %if (%superq(packagesNames) = ) OR (%qupcase(&packagesNames.) = HELP) %then
@@ -6335,7 +6399,7 @@ parmbuff
     %put ###      This is short help information for the `loadPackageS` macro            #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro wrapper for the loadPackage macro, version `20261111`                   #;
+    %put # Macro wrapper for the loadPackage macro, version `20261229`                   #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -6433,7 +6497,7 @@ parmbuff
                                          hashing_file() function, SAS 9.4M6 */
 )/secure 
 /*** HELP END ***/
-des = 'Macro to verify SAS package with the hash digest, version 20261111. Run %verifyPackage(HELP) for help info.'
+des = 'Macro to verify SAS package with the hash digest, version 20261229. Run %verifyPackage(HELP) for help info.'
 ;
 %if (%superq(packageName) = ) OR (%qupcase(&packageName.) = HELP) %then
   %do;
@@ -6448,7 +6512,7 @@ des = 'Macro to verify SAS package with the hash digest, version 20261111. Run %
     %put ###      This is short help information for the `verifyPackage` macro           #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro to verify SAS package with it hash digest, version `20261111`           #;
+    %put # Macro to verify SAS package with it hash digest, version `20261229`           #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -6664,7 +6728,7 @@ des = 'Macro to verify SAS package with the hash digest, version 20261111. Run %
                                        */
 )/secure
 /*** HELP END ***/
-des = 'Macro to preview content of a SAS package, version 20261111. Run %previewPackage(HELP) for help info.'
+des = 'Macro to preview content of a SAS package, version 20261229. Run %previewPackage(HELP) for help info.'
 ;
 %if (%superq(packageName) = ) OR (%qupcase(&packageName.) = HELP) %then
   %do;
@@ -6679,7 +6743,7 @@ des = 'Macro to preview content of a SAS package, version 20261111. Run %preview
     %put ###    This is short help information for the `previewPackage` macro            #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro to get preview of a SAS packages, version `20261111`                    #;
+    %put # Macro to get preview of a SAS packages, version `20261229`                    #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -6813,7 +6877,7 @@ des = 'Macro to preview content of a SAS package, version 20261111. Run %preview
              when empty the "packages" value is used */
 )/secure
 /*** HELP END ***/
-des = 'Macro to list directories pointed by "packages" fileref, version 20261111. Run %extendPackagesFileref(HELP) for help info.'
+des = 'Macro to list directories pointed by "packages" fileref, version 20261229. Run %extendPackagesFileref(HELP) for help info.'
 ;
 
 %if %QUPCASE(&packages.) = HELP %then
@@ -6829,7 +6893,7 @@ des = 'Macro to list directories pointed by "packages" fileref, version 20261111
     %put ###       This is short help information for the `extendPackagesFileref` macro            #;
     %put #-----------------------------------------------------------------------------------------#;;
     %put #                                                                                         #;
-    %put # Macro to list directories pointed by 'packages' fileref, version `20261111`             #;
+    %put # Macro to list directories pointed by 'packages' fileref, version `20261229`             #;
     %put #                                                                                         #;
     %put # A SAS package is a zip file containing a group                                          #;
     %put # of SAS codes (macros, functions, data steps generating                                  #;
@@ -6931,7 +6995,7 @@ filename packages list;
                                          is provided in required version */
 )/secure 
 /*** HELP END ***/
-des = 'Macro to load additional content for a SAS package, version 20261111. Run %loadPackageAddCnt(HELP) for help info.'
+des = 'Macro to load additional content for a SAS package, version 20261229. Run %loadPackageAddCnt(HELP) for help info.'
 minoperator
 ;
 %if (%superq(packageName) = ) OR (%qupcase(&packageName.) = HELP) %then
@@ -6947,7 +7011,7 @@ minoperator
     %put ###      This is short help information for the `loadPackageAddCnt` macro       #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro to *load* additional content for a SAS package, version `20261111`      #;
+    %put # Macro to *load* additional content for a SAS package, version `20261229`      #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -7318,7 +7382,7 @@ minoperator
 ,nobs=0            /* technical parameter  */
 )
 /*** HELP END ***/
-/ des = 'Utility macro to split "one big" code into multiple files for a SAS package, version 20261111. Run %splitCodeForPackage(HELP) for help info.'
+/ des = 'Utility macro to split "one big" code into multiple files for a SAS package, version 20261229. Run %splitCodeForPackage(HELP) for help info.'
 ;
 %if (%superq(codeFile) = ) OR (%qupcase(&codeFile.) = HELP) %then
   %do;
@@ -7335,7 +7399,7 @@ minoperator
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
     %put # Utility macro to *split* single file with SAS package code into multiple      #;
-    %put # files with separate snippets, version `20261111`                              #;
+    %put # files with separate snippets, version `20261229`                              #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -7711,7 +7775,7 @@ options nomprint nosymbolgen nomlogic notes source ls=MAX ps=MAX msglevel=N ;
             */
             if firstLine[j] then
               do;
-                put '/* File generated with help of SAS Packages Framework, version 20261111. */';
+                put '/* File generated with help of SAS Packages Framework, version 20261229. */';
                 firstLine[j]=0;
               end; 
             put _infile_;
@@ -7744,7 +7808,7 @@ options &options_tmp2.;
 ,psMAX=MAX     /* pageSise in case executed inside DoSubL() */
 ,ods=          /* a data set for results, e.g., work.relocatePackageReport */
 )
-/ des = 'Utility macro that locally Copies or Moves Packages, version 20261111. Run %relocatePackage(HELP) for help info.'
+/ des = 'Utility macro that locally Copies or Moves Packages, version 20261229. Run %relocatePackage(HELP) for help info.'
   secure
   minoperator
 ;
@@ -7762,7 +7826,7 @@ options &options_tmp2.;
     %put ###      This is short help information for the `relocatePackage` macro         #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro to *locally copy or move* (relocate) SAS packages, version `20261111`   #;
+    %put # Macro to *locally copy or move* (relocate) SAS packages, version `20261229`   #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -8427,7 +8491,7 @@ filename PACKAGES ("R:\testPackages2" "R:\testPackages1");
 vERRb /* indicates if macro should be verbose and report errors */
 )
 / minoperator PARMBUFF
-des = 'Macro to check if the PACKAGES fileref is "correct", type %isPackagesFilerefOK(HELP) for help, version 20261111.'
+des = 'Macro to check if the PACKAGES fileref is "correct", type %isPackagesFilerefOK(HELP) for help, version 20261229.'
 ;
 /*** HELP END ***/
 %if %QUPCASE(&SYSPBUFF.) = %str(%(HELP%)) %then
@@ -8444,7 +8508,7 @@ des = 'Macro to check if the PACKAGES fileref is "correct", type %isPackagesFile
     %put ###       This is short help information for the `isPackagesFilerefOK` macro              #;
     %put #-----------------------------------------------------------------------------------------#;;
     %put #                                                                                         #;
-    %put # Macro to check if the `packages` fileref is "correct", version `20261111`               #;
+    %put # Macro to check if the `packages` fileref is "correct", version `20261229`               #;
     %put #                                                                                         #;
     %put # A SAS package is a zip file containing a group                                          #;
     %put # of SAS codes (macros, functions, data steps generating                                  #;
@@ -8543,13 +8607,13 @@ des = 'Macro to check if the PACKAGES fileref is "correct", type %isPackagesFile
         %let rc = %sysfunc(FILENAME(_F_, %superq(XPATH)));
         %let dirid = %sysfunc(DOPEN(&_F_.));
         %let isPackagesFilerefOK=%eval(&isPackagesFilerefOK. * %sysevalf(&dirid. AND 1, boolean));
-        %let dirid = %sysfunc(DCLOSE(&dirid.));
-        %let rc = %sysfunc(FILENAME(_F_));
-        %if 1=&vERRb. AND 0=&isPackagesFilerefOK. %then
+        %if %eval(1=&vERRb. AND 0=%sysevalf(&dirid. AND 1, boolean)) %then
           %do;
             %put ERROR: Path: %superq(XPATH) cannot be open!;
             %put ERROR- It may not be a directory or your access rights are insuficient.;
           %end;
+        %let dirid = %sysfunc(DCLOSE(&dirid.));
+        %let rc = %sysfunc(FILENAME(_F_));
       %end;
 %end;
 
@@ -8582,35 +8646,39 @@ SPFmacroName /* space separated list of names */
 /
 minoperator 
 secure
-des = 'Macro to provide help notes about SAS Packages Framework macros, version 20261111. Run %SasPackagesFrameworkNotes(HELP) for help info.'
+des = 'Macro to provide help notes about SAS Packages Framework macros, version 20261229. Run %SasPackagesFrameworkNotes(HELP) for help info.'
 ;
-%local list N i element;
+%local list listBr N i element;
+/*  */
 %let list=
 installPackage
 listPackages
 /**/
-verifyPackage
+verifyPackage    /*3*/
 previewPackage
 helpPackage
 /**/
-loadPackage
+loadPackage      /*6*/
 loadPackageS
 loadPackageAddCnt
+requestPackage
+checkForUpdatePackages
 /**/
-unloadPackage
+unloadPackage    /*11*/
 /**/
-generatePackage
+generatePackage  /*12*/
 splitCodeForPackage
 /**/
-extendPackagesFileref
+extendPackagesFileref /*14*/
 relocatePackage
 isPackagesFilerefOK
 bundlePackages
 unbundlePackages
-requestPackage
 /**/
-SasPackagesFrameworkNotes
+SasPackagesFrameworkNotes /*19*/
 ;
+%let listBr=3 6 11 12 14 19;
+
 %let N = %sysfunc(countw(&list.));
 
 %let SPFmacroName = %sysfunc(compress(%superq(SPFmacroName),_ *,KAD));
@@ -8629,7 +8697,7 @@ SasPackagesFrameworkNotes
     %put ###   This is short help information for the `SasPackagesFrameworkNotes` macro  #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro prints help notes for SAS Packages Framework macros, version `20261111` #;
+    %put # Macro prints help notes for SAS Packages Framework macros, version `20261229` #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -8699,18 +8767,18 @@ SasPackagesFrameworkNotes
 %if %sysevalf(%superq(SPFmacroName)=,boolean) %then
   %do;
     %put =================================================================================;
-    %put %str( ) SAS Packages Framework (version 20261111) provides the following macros:;
+    %put %str( ) SAS Packages Framework (version 20261229) provides the following macros:;
     %put =================================================================================;
     %do i = 1 %to &N.;
       %let element = %scan(&list., &i.);
-      %if &i. IN (3 6 9 10 12) %then %put %str( );
+      %if &i. IN (&listBr.) %then %put %str( );
       %if &i. > 9 %then %put %str( )&i.. %NRSTR(%%)&element.();
                   %else %put %str(  )&i.. %NRSTR(%%)&element.();
     %end;
     %put =================================================================================;
   %end;
 /* return version number */
-%else %if (%qupcase(&SPFmacroName.) in (VERSION VER V)) %then %do;20261111%return;%end;
+%else %if (%qupcase(&SPFmacroName.) in (VERSION VER V)) %then %do;20261229%return;%end;
 
 %else %if %str(*) IN (%superq(SPFmacroName)) %then
   %do;
@@ -8773,7 +8841,7 @@ options mlogic symbolgen;
 ,packagesRef=packages
 ,ods= /* data set for report file */
 )/
-des='Macro to create a bundle of SAS packages, version 20261111. Run %bundlePackages(HELP) for help info.'
+des='Macro to create a bundle of SAS packages, version 20261229. Run %bundlePackages(HELP) for help info.'
 secure minoperator
 ;
 
@@ -8790,7 +8858,7 @@ secure minoperator
     %put ###      This is short help information for the `bundlePackages` macro          #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro to *create bundles* of SAS packages, version `20261111`                 #;
+    %put # Macro to *create bundles* of SAS packages, version `20261229`                 #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -9284,7 +9352,7 @@ filename p2 "R:/dontexist";
 ,verify=0
 ,quiet=0
 )/
-des='Macro to extract a bundle of SAS packages, version 20261111. Run %unbundlePackages(HELP) for help info.'
+des='Macro to extract a bundle of SAS packages, version 20261229. Run %unbundlePackages(HELP) for help info.'
 secure
 minoperator
 ;
@@ -9302,7 +9370,7 @@ minoperator
     %put ###     This is short help information for the `unbundlePackages` macro         #;
     %put #-------------------------------------------------------------------------------#;
     %put #                                                                               #;
-    %put # Macro to *extract* SAS packages from a bundle, version `20261111`             #;
+    %put # Macro to *extract* SAS packages from a bundle, version `20261229`             #;
     %put #                                                                               #;
     %put # A SAS package is a zip file containing a group                                #;
     %put # of SAS codes (macros, functions, data steps generating                        #;
@@ -9738,7 +9806,7 @@ libname _ "R:\check5";
 %macro SPFinit_intrnl_forceV7DSname(
 mcParam /* name of a macro parameter holding user provided data set name */
 )/secure minoperator
-des='SAS Packages Framework internal macro. Executable only inside selected SPF macros. Macro generates 4GL code that forces V7 compatibility for user provided data set names. Version 20261111.';
+des='SAS Packages Framework internal macro. Executable only inside selected SPF macros. Macro generates 4GL code that forces V7 compatibility for user provided data set names. Version 20261229.';
 /* The macro can be called only inside a data step. */
 /****************************************************************************
   ### Parameters:
@@ -9857,7 +9925,7 @@ des='SAS Packages Framework internal macro. Executable only inside selected SPF 
 , successDS=    /* technical */
 )
 /secure
-des = 'Macro to request SAS package installation and loading, version 20261111. Run %requestPackage(HELP) for help info.'
+des = 'Macro to request SAS package installation and loading, version 20261229. Run %requestPackage(HELP) for help info.'
 ;
 
 %if (%superq(packageName) = ) OR (%qupcase(&packageName.) = HELP) %then
@@ -9873,7 +9941,7 @@ des = 'Macro to request SAS package installation and loading, version 20261111. 
     %put ###       This is short help information for the `requestPackage` macro                      #;
     %put #--------------------------------------------------------------------------------------------#;;
     %put #                                                                                            #;
-    %put # Macro to request (install and load) SAS packages, version `20261111`                       #;
+    %put # Macro to request (install and load) SAS packages, version `20261229`                       #;
     %put #                                                                                            #;
     %put # A SAS package is a zip file containing a group                                             #;
     %put # of SAS codes (macros, functions, data steps generating                                     #;
@@ -10282,4 +10350,398 @@ options &options_tmp.;
 %ENDofrequestPackage:
 %mend requestPackage; 
 
-/* end of SPFinit.sas file */ 
+
+/*+SPFinit_intrnl_grabLastVersion+*/
+%macro SPFinit_intrnl_grabLastVersion(
+ packageName
+,github=SASPAC /* github organization to check against */
+,checkSPF=WORK /* location for temporary storage */
+)/secure minoperator
+des='SAS Packages Framework internal macro. Executable only inside selected SPF macros. Macro installs a package to a lacal directory for later inspection of metadata. Version 20261229.';
+/* The macro should be called only inside a DoSubL() function in a data step. */
+%local allowedSPFmacrosList;
+%let allowedSPFmacrosList=CHECKFORUPDATEPACKAGES;
+/*%if %sysmexecname(%sysmexecdepth-1) in (&allowedSPFmacrosList.) %then*/
+
+%if %sysfunc(SYMEXIST(SPFinit_intrnl_GLV_triger)) %then
+  %do;
+    %if &SPFinit_intrnl_GLV_triger. in (&allowedSPFmacrosList.) %then
+      %do;
+      /*=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=*/
+        /* package name to lowcases */
+        %let packageName=%sysfunc(lowcase(%superq(packageName)));
+
+        filename _ URL "https://raw.githubusercontent.com/&github./&packageName./main/&packageName..zip";
+        %if %sysfunc(fexist(_)) %then
+          %do;
+            %put Extracting &packageName. package metadata.;
+            filename _ DUMMY;
+            proc printto log=_;
+            run;
+            filename packages "%sysfunc(pathname(&checkSPF.,L))";
+            %installPackage(&packageName.,github=&github.) 
+          %end;
+        %else
+          %do;
+            %put Cannot find &packageName. package in &github. packages archive;
+          %end;
+        filename _ clear;
+      /*=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=*/
+      %end;
+    %else
+      %do;
+        %put INFO: SAS Packages Framework internal macro.;
+        %put INFO: Executable only inside &allowedSPFmacrosList. macros.;
+      %end;
+  %end;
+%else
+  %do;
+    %put INFO: SAS Packages Framework internal macro.;
+    %put INFO: Executable only inside &allowedSPFmacrosList. macros!;
+  %end;
+%mend SPFinit_intrnl_grabLastVersion;
+
+
+/*+checkForUpdatePackages+*/
+%macro checkForUpdatePackages(
+ archive
+,lib=WORK
+,autoUpdate=0
+)/minoperator
+des = 'Macro to request comparison of SAS package versions, local vs. on-line, version 20261229. Run %checkForUpdatePackages(HELP) for help info.'
+;
+%if (%qupcase(&archive.) = HELP) %then
+  %do;
+    %local options_tmp ;
+    %let options_tmp = ls=%sysfunc(getoption(ls)) ps=%sysfunc(getoption(ps))
+     %sysfunc(getoption(notes)) %sysfunc(getoption(source)) %sysfunc(getoption(source2))
+     msglevel=%sysfunc(getoption(msglevel))
+    ;
+    options NOnotes NOsource NOsource2 ls=MAX ps=MAX msglevel=N;
+    %put ;
+    %put ##############################################################################################;
+    %put ###       This is short help information for the `checkForUpdatePackages` macro              #;
+    %put #--------------------------------------------------------------------------------------------#;;
+    %put #                                                                                            #;
+    %put # Macro to request comparison of SAS package versions, local vs. on-line, version `20261229` #;
+    %put #                                                                                            #;
+    %put # A SAS package is a zip file containing a group                                             #;
+    %put # of SAS codes (macros, functions, data steps generating                                     #;
+    %put # data, etc.) wrapped up together and embedded inside the zip.                               #;
+    %put #                                                                                            #;
+    %put # The `%nrstr(%%checkForUpdatePackages())` macro compares version of locally installed                #;
+    %put # packages against version available in a pointed packages archive. An automated update      #;
+    %put # can be triggered too.                                                                      #;
+    %put #                                                                                            #;
+    %put # In case the packages fileref is a multi-directory one and a package is installed in        #;
+    %put # multiple directories only the version from the first will be selected for check.           #;
+    %put #                                                                                            #;
+    %put #--------------------------------------------------------------------------------------------#;
+    %put #                                                                                            #;
+    %put #### Parameters:                                                                             #;
+    %put #  - `archive=`    *Optional.* A name of an archive (a user or an organization in GitHub)    #;
+    %put #                  that is checked for newer versions of installed packages.                 #;
+    %put #                  Allows an easy set of the search path for packages available on GitHub:   #;
+    %put #                   `https://raw.githubusercontent.com/<archive>/<githubRepo>/.../`          #;
+    %put #                  All characters except `[A-z0-9_.-]` are compressed.                       #;
+    %put #                  When empty, by default the SASPAC archive is used.                        #;
+    %put #                                                                                            #;
+    %put #  - `lib=`        *Optional.* A name of a library used as a basis for metadata extraction.  #;
+    %put #                  Inside that library a sub-directory named `SPF_pckgs_<archive>_YYYYMMDD`  #;
+    %put #                  is created. By default WORK is used.                                      #;
+    %put #                                                                                            #;
+    %put # - `autoUpdate=`  *Optional.* Indicates if packages with versions lower then the latest     #;
+    %put #                  should be automatically updated.                                          #;
+    %put #                  Default value of zero (`0`) means "No", one (`1`) means "Yes".            #;
+    %put #                                                                                            #;
+    %put #                  **REMEMBER!** When the `autoUpdate` is used the installation will be      #;
+    %put #                  executed according to the directories order! If your `packages` fileref   #;
+    %put #                  points to directories A and B (in that order), and the obsolete package   #;
+    %put #                  is located in B, newer version _still_ will be installed in A.            #;
+    %put #                  (%str(It%'s not a bug, it%'s a feature))                                          #;
+    %put #                                                                                            #;
+    %put #--------------------------------------------------------------------------------------------#;
+    %put #                                                                                            #;
+    %put # Visit: `https://github.com/yabwon/SAS_PACKAGES/tree/main/SPF/Documentation`                #;
+    %put # to learn more.                                                                             #;
+    %put # Tutorials available at: `https://github.com/yabwon/HoW-SASPackages`                        #;
+    %put #                                                                                            #;
+    %put #### Example #################################################################################;
+    %put #                                                                                            #;
+    %put #   Enabling the SAS Package Framework                                                       #;
+    %put #   from the local directory and checking need for update.                                   #;
+    %put #                                                                                            #;
+    %put #   Assume that the `SPFinit.sas` file                                                       #;
+    %put #   is located in the "C:/SAS_PACKAGES/" folder.                                             #;
+    %put #                                                                                            #;
+    %put #   Run the following code in your SAS session to check packages status:                     #;
+    %put ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~sas;
+    %put  %nrstr( filename packages "C:/SAS_PACKAGES"; %%* setup a directory for packages;             );
+    %put  %nrstr( %%include packages(SPFinit.sas);      %%* enable the framework;                      );
+    %put  ;
+    %put  %nrstr( %%checkForUpdatePackages()            %%* check the package versions;                );
+    %put ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~;
+    %put ##############################################################################################;
+    %put ;
+    options &options_tmp.;
+    %GOTO ENDofcheckForUpdatePackages;
+  %end;
+
+/* Parameters check */
+%if %sysevalf(%superq(archive)=,boolean) %then %let archive=SASPAC;
+%let autoUpdate=%EVAL(%qupcase(%superq(autoUpdate)) in (1 Y YES T TRUE));
+
+%local options_tmp;
+%let options_tmp = ls=%sysfunc(getoption(ls)) ps=%sysfunc(getoption(ps))
+ %sysfunc(getoption(notes)) %sysfunc(getoption(source)) %sysfunc(getoption(source2))
+ msglevel=%sysfunc(getoption(msglevel)) %sysfunc(getoption(dlcreatedir))
+;
+options NOsource NOsource2 ls=MAX ps=MAX msglevel=N dlcreatedir;
+options notes;
+%if &autoUpdate. %then %put NOTE: AUTOMATIC PACKAGES UPDATE WILL BE EXECUTED.;
+options NOnotes;
+%local timestamp checkSPF SPFinit_intrnl_GLV_triger;
+/*%let timestamp=%sysfunc(datetime(),b8601dt.);*/
+%let timestamp=%sysfunc(date(),yymmddn8.);
+
+%let checkSPF=_1;
+%do %while(%sysfunc(pathname(&checkSPF.,L)) NE );
+  %let checkSPF=_%sysfunc(RAND(integer,1,999999));
+  /*%put &=checkSPF.;*/
+%end;
+libname &checkSPF. "%sysfunc(pathname(&lib.))/SPF_pckgs_&archive._&timestamp.";
+/* get the summary of current setup */
+%listPackages(&checkSPF..CURENT,quiet=1)
+
+/* Shell data sets */
+data &checkSPF..from_archive;
+  stop;
+  set &checkSPF..CURENT;
+run;
+data &checkSPF..LT;
+  length package $ 64 version $ 32;  
+  stop;
+run;
+
+/*
+Check if repo has latesttag.json file
+
+If the latesttag.json file does not exist in the ".github/main" then each package listed
+is copied localy to extract metadata about a package.
+
+The structure of the latesttag.json should be as follows:
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~json
+
+[
+  {
+    "package": "packageA",
+    "version": "1.2.3"
+  },
+  {
+    "package": "packageB",
+    "version": "2.3.4"
+  },
+  
+  ...
+  
+  {
+    "package": "packageZ",
+    "version": "8.9.0"
+  }
+]
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+*/
+filename _____LT1 URL "https://raw.githubusercontent.com/&archive./.github/main/latesttag.json" lrecl=1 recfm=n;
+%if %sysfunc(fexist(_____LT1)) %then
+  %do;
+    filename _____LT2 TEMP lrecl=1 recfm=n;
+    data _null_;
+      rc=fcopy("_____LT1","_____LT2");
+      if rc then put "WARNING: the latesttag.json file cannot be accessed...";
+      call symputX('latesttagFAILED', rc, "L");
+    run;
+    %if NOT &latesttagFAILED. %then
+      %do;
+        libname _______j JSON FILEREF=_____LT2;
+        data &checkSPF..LT;
+          length package $ 64 version $ 32;  
+          set _______j.root;
+          keep package version;
+          /*put _ALL_;*/
+        run;
+        libname _______j clear;
+      %end;
+    filename _____LT2 clear;
+  %end;
+filename _____LT1 clear;
+
+/*
+A local temporary copy of a package zip file is downloaded to extract metadata
+*/
+proc sort data=&checkSPF..CURENT(where=(TAG="VERSION"));
+  by PackageZIP baseNumber tagNumber;
+run;
+data _null_;
+  set &checkSPF..CURENT end=_E_;
+  by PackageZIP;
+
+  if 1=_N_ then
+    do;
+      length package $ 64;
+      declare hash LT(dataset:"&checkSPF..LT");
+      LT.defineKey("package");
+      LT.defineDone();
+    end;
+
+  if first.PackageZIP then
+    do;
+      package=scan(PackageZIP,1,".");
+      if LT.check() then
+        rc+^doSubL(cats('options nonotes ps=min;'
+                       ,'%let SPFinit_intrnl_GLV_triger=CHECKFORUPDATEPACKAGES;'
+                       ,'%SPFinit_intrnl_grabLastVersion('
+                       ,package
+                       ,",github=&archive.,checkSPF=&checkSPF.)"
+                       ));
+      else put "Using " package "package metadata.";
+    end;
+
+  if _E_ and rc;
+    rc = doSubL('
+      options nonotes ps=min;
+      filename _ DUMMY;
+      proc printto log=_;
+      run;
+      filename packages "%sysfunc(pathname(&checkSPF.,L))";
+      %listPackages(&checkSPF..FROM_ARCHIVE,quiet=1)
+      ');
+  stop;
+run;
+%symdel SPFinit_intrnl_GLV_triger / nowarn;
+
+/* Comparison of installed and the latest available version */
+proc sql noprint;
+  create table &checkSPF..SUMMARY(compress=YES) as
+  select 
+    a.base label="Package file location" as base
+  , scan(a.PackageZIP,1,".") label="Package name" as package
+  , a.value label="The Installed Version" length 32 as theInstalledVersion
+  , b.value label="The Latest Version" length 32 as theLatestVersion
+  , case when (
+    (
+      (input(scan(a.value,1,".","M"),best.)+0)*1e8
+    + (input(scan(a.value,2,".","M"),best.)+0)*1e4
+    + (input(scan(a.value,3,".","M"),best.)+0)*1e0
+    )
+    <
+    (
+      (input(scan(b.value,1,".","M"),best.)+0)*1e8
+    + (input(scan(b.value,2,".","M"),best.)+0)*1e4
+    + (input(scan(b.value,3,".","M"),best.)+0)*1e0
+    ) 
+    and 
+      a.baseNumber=min(a.baseNumber) /* only for the first directory */
+  ) then "Yes" else " " end label="Suggested for update" as suggestedForUpdate
+  from
+  &checkSPF..CURENT as a
+  left join
+  (
+  select catx(".",package,"zip") as PackageZIP, version as value from &checkSPF..LT
+  union
+  select PackageZIP, value from &checkSPF..FROM_ARCHIVE(where=(TAG="VERSION"))
+  ) as b
+  on
+  a.PackageZIP=b.PackageZIP
+  group by a.PackageZIP
+  ;
+  /**/
+  drop table &checkSPF..CURENT;
+  drop table &checkSPF..FROM_ARCHIVE;
+  drop table &checkSPF..LT;
+  /**/
+quit;
+
+/* Summary printout */
+title 'Summary of %CheckForUpdatePackages() macro for' " &archive. packages archive";
+footnote "Data location: %sysfunc(pathname(&checkSPF.,L))";
+proc Print data=&checkSPF..SUMMARY label;
+var package base theInstalledVersion theLatestVersion suggestedForUpdate;
+run;
+title;
+footnote;
+
+/* Print in LOG the list of packages sugested for update */
+data _null_;
+  set &checkSPF..SUMMARY end=_E_;
+  
+  length str $ 32767; retain str;
+  if 1=_N_ then str = '%installPackage(';
+
+  if suggestedForUpdate="Yes" then
+    do;
+      str = catx(" ",str,package);
+      somethingToUpdate+1;
+    end;
+
+  /* drop */
+  length f $ 8;
+  rc = filename(f,catx("/",pathname("&checkSPF.",'L'),cats(package,".zip")));
+  rc = fdelete(f);
+  rc = filename(f);
+
+  if 1=_E_ and somethingToUpdate then 
+    do;
+      str = cats(str,",gitHub=&archive.)");
+      put @2 " " / @2 str / @2 " " /;
+      /* execute %installPackage() macro when autoUpdate is orderd - see reminder in the help notes */
+      if &autoUpdate. then 
+        call execute(cats('%nrstr(',str,')'));
+    end;
+run;
+
+libname &checkSPF. clear;
+options &options_tmp.;
+%ENDofcheckForUpdatePackages:
+%mend checkForUpdatePackages;
+
+/*
+libname _1 "R:\";
+%checkForUpdatePackages(HELP)
+%checkForUpdatePackages() 
+*/
+
+/*
+%checkForUpdatePackages(autoUpdate=1)
+*/
+
+/*
+%checkForUpdatePackages(archive=PharmaForest)
+*/
+
+/*
+filename packages "R:\";
+
+%installPackage( sasjscore(4.60.0) ,gitHub=SASPAC)
+filename packages ("C:\SAS_WORK\SAS_PACKAGES" "R:\");
+%installPackage( sasjscore(4.60.0) ,gitHub=SASPAC)
+
+%checkForUpdatePackages()
+%checkForUpdatePackages(archive=PharmaForest)
+
+%SPFinit_intrnl_GLV()
+%let SPFinit_intrnl_GLV_triger = 1;
+%SPFinit_intrnl_GLV()
+%symdel SPFinit_intrnl_GLV_triger / nowarn;
+*/
+
+
+/*
+“Seek freedom and become captive of your desires. Seek discipline and find your liberty.” - Frank Herbert, Chapterhouse: Dune
+*/
+/* end of SPFinit.sas file */
+
+/*+end_of_SPFinit_file+*/
+/* ########################## Any CODE BELOW this line is EXPERIMENTAL ########################## */

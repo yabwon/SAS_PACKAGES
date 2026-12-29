@@ -17,7 +17,7 @@ Don't forget to give the repository a **STAR** and become [stargazer](https://gi
 
 ### Current version:
 
-**The latest version** of the **SAS Packages Framework** is **`20261111**.
+**The latest version** of the **SAS Packages Framework** is **`20261229**.
 
 ---
 
@@ -197,7 +197,9 @@ The SAS Packages Framework [(short) documentation](https://github.com/yabwon/SAS
 ---
 
 ### Updates worth mentioning:
-**Update**\[June 2nd, 2026\]**:** `%requestPackage()` utility macros is available. (see [here](https://github.com/yabwon/SAS_PACKAGES/releases/tag/20260602 "Request Package")).
+**Update**\[December 29th, 2026\]**:** `%checkForUpdatePackages()` utility macro is available. (see [here](https://github.com/yabwon/SAS_PACKAGES/releases/tag/20261229 "Check For Updates for Packages")).
+
+**Update**\[June 2nd, 2026\]**:** `%requestPackage()` utility macro is available. (see [here](https://github.com/yabwon/SAS_PACKAGES/releases/tag/20260602 "Request Package")).
 
 **Update**\[April 9th, 2026\]**:** Packages can be installed from private repositories. (see [here](https://github.com/yabwon/SAS_PACKAGES/releases/tag/20260409 "Private Repos")).
 
